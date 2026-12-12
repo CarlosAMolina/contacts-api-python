@@ -1,12 +1,12 @@
-install:
-	uv sync
-	uvx pre-commit install
-
 mypy:
 	uv run mypy src/contacts_api_python
 
 pre-commit:
 	uvx pre-commit run --all-files
+
+setup:
+	uv sync
+	uvx pre-commit install
 
 ruff-check:
 	uv run ruff check .
@@ -33,6 +33,6 @@ run-api-dev:
 test:
 	uv run pytest
 
-# Example: make test-filter TEST_FILTER=test_get_contact_if_contact_id_does_not_exist
+# Example: make test-filter FILTER=test_get_contact_if_contact_id_does_not_exist
 test-filter:
-	uv run pytest -vvk "$(TEST_FILTER)"
+	uv run pytest -vvk "$(FILTER)"

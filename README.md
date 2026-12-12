@@ -11,5 +11,5 @@ make run CONTACTS_PATH=~/Downloads/contacts.json
 ## Develop
 
 ```bash
-make install
+make setup
 ```
